@@ -1,0 +1,341 @@
+{
+ "products": [
+  {
+   "id": "SB-framed-pelican-beadwork-art",
+   "name": "Framed Pelican Beadwork Art",
+   "desc": "Striking framed beadwork of a pelican in vibrant yellow, green and maroon beads.",
+   "price": "Ksh 20,000",
+   "images": [
+    "images/SB-framed-pelican-beadwork-art.jpg"
+   ]
+  },
+  {
+   "id": "SB-beaded-leather-sandals",
+   "name": "Beaded Leather Sandals",
+   "desc": "Leather sandals with intricate gold, white and rainbow bead detailing. All sizes available.",
+   "price": "Ksh 1,800",
+   "images": [
+    "images/SB-beaded-leather-sandals.jpg"
+   ]
+  },
+  {
+   "id": "SB-jewelled-beetle-beadwork-art",
+   "name": "Jewelled Beetle Beadwork Art",
+   "desc": "Intricate beaded wall art of a jewel-toned beetle framed by delicate leaf motifs.",
+   "price": "Ksh 15,000",
+   "images": [
+    "images/SB-jewelled-beetle-beadwork-art.jpg"
+   ]
+  },
+  {
+   "id": "SB-kenya-heritage-cuff",
+   "name": "Kenya Heritage Cuff",
+   "desc": "Beaded cuff in red, green, black and white, finished with a bold centre motif.",
+   "price": [
+    [
+     "Standard",
+     "Ksh 899"
+    ],
+    [
+     "With name embedded",
+     "Ksh 999"
+    ]
+   ],
+   "images": [
+    "images/SB-kenya-heritage-cuff.jpg"
+   ]
+  },
+  {
+   "id": "SB-normal-sized-all-pattern-cuffs",
+   "name": "Normal Sized All Pattern Cuffs",
+   "desc": "Vibrant beaded cuffs with geometric diamond detailing, in a spectrum of colours.",
+   "price": [
+    [
+     "Standard",
+     "Ksh 300"
+    ],
+    [
+     "With name embedded",
+     "Ksh 399"
+    ]
+   ],
+   "images": [
+    "images/SB-normal-sized-all-pattern-cuffs.jpg",
+    "images/SB-normal-sized-all-pattern-cuffs-2.jpg"
+   ]
+  },
+  {
+   "id": "SB-maasai-beaded-cuff",
+   "name": "Maasai Beaded Cuff",
+   "desc": "Leather-backed bead cuff with traditional geometric patterns and a snap closure.",
+   "price": "Ksh 749",
+   "images": [
+    "images/SB-maasai-beaded-cuff.jpg"
+   ]
+  },
+  {
+   "id": "SB-seven-chakra-bracelets",
+   "name": "Seven Chakra Bracelets",
+   "desc": "Natural-stone bead bracelets in colourful chakra combinations.",
+   "price": [
+    [
+     "Standard",
+     "Ksh 300"
+    ],
+    [
+     "With name embedded",
+     "Ksh 349"
+    ]
+   ],
+   "images": [
+    "images/SB-seven-chakra-bracelets.jpg"
+   ]
+  },
+  {
+   "id": "SB-layered-bead-necklace",
+   "name": "Layered Bead Necklace",
+   "desc": "A statement multi-strand piece that drapes across the neckline.",
+   "price": "Ksh 1,500",
+   "images": [
+    "images/SB-layered-bead-necklace.jpg"
+   ]
+  },
+  {
+   "id": "SB-beaded-handbag",
+   "name": "Beaded Handbag",
+   "desc": "Handwoven bead bag with a soft feather trim, a true showpiece. Boho bags are also available.",
+   "price": "Ksh 1,800",
+   "images": [
+    "images/SB-beaded-handbag.jpg",
+    "images/SB-beaded-handbag-2.jpg"
+   ]
+  },
+  {
+   "id": "SB-boho-bags",
+   "name": "Boho Bags",
+   "desc": "Handwoven colour-block baskets for stylish storage and display.",
+   "price": "Ksh 1,800",
+   "images": [
+    "images/SB-boho-bags.jpg",
+    "images/SB-boho-bags-2.jpg",
+    "images/SB-boho-bags-3.jpg"
+   ]
+  },
+  {
+   "id": "SB-rasta-bead-rings",
+   "name": "Rasta Bead Rings",
+   "desc": "Playful handbeaded rings in red, gold, green and black.",
+   "price": "Ksh 50",
+   "images": [
+    "images/SB-rasta-bead-rings.jpg"
+   ]
+  },
+  {
+   "id": "SB-zigzag-kenya-beaded-elastic-cuff",
+   "name": "Zigzag Kenya Beaded Elastic Cuff",
+   "desc": "Open-weave bead cuff in black, red, green and white with a zigzag pattern.",
+   "price": "Ksh 200",
+   "images": [
+    "images/SB-zigzag-kenya-beaded-elastic-cuff.jpg"
+   ]
+  },
+  {
+   "id": "SB-fragrance-collection",
+   "name": "Fragrance Collection",
+   "desc": "A selection of perfumes in elegant glass bottles. Ask us for available scents.",
+   "price": [
+    [
+     "3ml bottle",
+     "Ksh 200"
+    ],
+    [
+     "6ml bottle",
+     "Ksh 399"
+    ]
+   ],
+   "images": [
+    "images/SB-fragrance-collection.jpg"
+   ]
+  },
+  {
+   "id": "SB-double-sided-gold-trim-kenya-flag-cuff",
+   "name": "Double Sided Gold Trim Kenya Flag Cuff",
+   "desc": "Finely beaded cuff in the national colours, finished with a golden edge.",
+   "price": "Ksh 999",
+   "images": [
+    "images/SB-double-sided-gold-trim-kenya-flag-cuff.jpg"
+   ]
+  },
+  {
+   "id": "SB-wide-kenya-flag-cuff-with-name-embedded",
+   "name": "Wide Kenya Flag Cuff with Name Embedded",
+   "desc": "Bold wide cuff in red, white, black and green with a flag-inspired motif.",
+   "price": "Ksh 999",
+   "images": [
+    "images/SB-wide-kenya-flag-cuff-with-name-embedded.jpg"
+   ]
+  },
+  {
+   "id": "SB-beaded-choker-with-chain-fringe",
+   "name": "Beaded Choker with Chain Fringe",
+   "desc": "Colourful beaded collar with silver-tone chain fringe and shimmering discs.",
+   "price": "Ksh 999",
+   "images": [
+    "images/SB-beaded-choker-with-chain-fringe.jpg"
+   ]
+  },
+  {
+   "id": "SB-geometric-snap-cuffs",
+   "name": "Geometric Snap Cuffs",
+   "desc": "Wide beaded cuffs in bold geometric patterns with leather snap closures.",
+   "price": [
+    [
+     "Standard",
+     "Ksh 999"
+    ],
+    [
+     "With name embedded",
+     "Ksh 1,200"
+    ]
+   ],
+   "images": [
+    "images/SB-geometric-snap-cuffs.jpg"
+   ]
+  },
+  {
+   "id": "SB-kenya-pride-cuff-duo",
+   "name": "Kenya Pride Cuff Duo",
+   "desc": "Two handbeaded cuffs in the national colours with detailed diamond patterns.",
+   "price": "Ksh 999",
+   "images": [
+    "images/SB-kenya-pride-cuff-duo.jpg"
+   ]
+  },
+  {
+   "id": "SB-interlocking-rings-cuff",
+   "name": "Interlocking Rings Cuff",
+   "desc": "Playful beaded cuff with five coloured rings on white, framed in red, gold and black.",
+   "price": "Ksh 349",
+   "images": [
+    "images/SB-interlocking-rings-cuff.jpg"
+   ]
+  },
+  {
+   "id": "SB-strawberry-scented-candle",
+   "name": "Strawberry Scented Candle",
+   "desc": "Double-wick strawberry scented candle in a glass jar with a gold lid.",
+   "price": "Ksh 1,500",
+   "images": [
+    "images/SB-strawberry-scented-candle.jpg"
+   ]
+  },
+  {
+   "id": "SB-classic-aviator-sunglasses",
+   "name": "Classic Aviator Sunglasses",
+   "desc": "Lightweight black aviators with smoked lenses. Available in different colours and sizes.",
+   "price": "Ksh 350",
+   "images": [
+    "images/SB-classic-aviator-sunglasses.jpg"
+   ]
+  },
+  {
+   "id": "SB-blue-dashiki-shirt",
+   "name": "Blue Dashiki Shirt",
+   "desc": "Bright blue African print dashiki with bold red, yellow and purple patterns. Available in different colours and sizes.",
+   "price": "Ksh 1,500",
+   "images": [
+    "images/SB-blue-dashiki-shirt.jpg"
+   ]
+  },
+  {
+   "id": "SB-red-leather-beaded-sandals",
+   "name": "Red Leather Beaded Sandals",
+   "desc": "Smooth red leather thong sandals with a Kenya-colours bead detail on the strap.",
+   "price": "Ksh 1,200",
+   "images": [
+    "images/SB-red-leather-beaded-sandals.jpg"
+   ]
+  },
+  {
+   "id": "SB-black-leather-beaded-sandals",
+   "name": "Black Leather Beaded Sandals",
+   "desc": "Classic black leather thong sandals with a red, green and black beaded accent.",
+   "price": "Ksh 1,300",
+   "images": [
+    "images/SB-black-leather-beaded-sandals.jpg"
+   ]
+  },
+  {
+   "id": "SB-rainbow-beaded-ankle-sandals",
+   "name": "Rainbow Beaded Ankle Sandals",
+   "desc": "Vibrant beaded ankle sandals with peacock-style cut-outs and a lace-up back.",
+   "price": "Ksh 1,999",
+   "images": [
+    "images/SB-rainbow-beaded-ankle-sandals.jpg"
+   ]
+  },
+  {
+   "id": "SB-ring-collection",
+   "name": "Ring Collection",
+   "desc": "A wide range of rings in gold, silver, black and bright colour styles, in many sizes.",
+   "price": "Ksh 150",
+   "images": [
+    "images/SB-ring-collection.jpg"
+   ]
+  },
+  {
+   "id": "SB-earrings-collection",
+   "name": "Earrings Collection",
+   "desc": "A colourful range of beaded, cowrie shell and hoop earrings in many styles.",
+   "price": "Ksh 299",
+   "images": [
+    "images/SB-earrings-collection.jpg"
+   ]
+  },
+  {
+   "id": "SB-beaded-net-shoulder-necklace",
+   "name": "Beaded Net Shoulder Necklace",
+   "desc": "Handbeaded net-style collar in amber and black beads with long cascading strands.",
+   "price": "Ksh 2,499",
+   "images": [
+    "images/SB-beaded-net-shoulder-necklace.jpg"
+   ]
+  },
+  {
+   "id": "SB-white-beaded-net-collar",
+   "name": "White Beaded Net Collar",
+   "desc": "Handbeaded white net-style collar with colourful bead accents and a playful bead-drop trim.",
+   "price": "Ksh 1,800",
+   "images": [
+    "images/SB-white-beaded-net-collar.jpg"
+   ]
+  },
+  {
+   "id": "SB-gold-white-beaded-body-chain",
+   "name": "Gold & White Beaded Body Chain",
+   "desc": "Statement beaded shoulder piece in gold and white, with a diamond-pattern centre panel and cascading strands.",
+   "price": "Ksh 4,500",
+   "images": [
+    "images/SB-gold-white-beaded-body-chain.jpg"
+   ]
+  },
+  {
+   "id": "SB-maasai-shuka-wraps",
+   "name": "Maasai Shuka Wraps",
+   "desc": "Traditional Maasai-style checked shukas in bold red, blue, yellow and purple. Available in all sizes, colours and prints.",
+   "price": "Ksh 1,800",
+   "images": [
+    "images/SB-maasai-shuka-wraps.jpg"
+   ]
+  },
+  {
+   "id": "SB-tie-dye-sarong-wrap",
+   "name": "Tie-Dye Sarong Wrap",
+   "desc": "Flowing tie-dye wrap in purple, blue and orange, easy to style as a sarong or dress. Available in all sizes, colours and prints.",
+   "price": "Ksh 1,800",
+   "images": [
+    "images/SB-tie-dye-sarong-wrap.jpg"
+   ]
+  }
+ ]
+}
