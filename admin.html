@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Product Manager | Sam Beader Collection</title>
+<style>
+:root{--bg:#f8f1e4;--card:#fffaf0;--ink:#2a1a12;--mut:#6b5646;--gold:#b08d4a;--terra:#b5532f}
+@media(prefers-color-scheme:dark){:root{--bg:#1e140e;--card:#2a1c13;--ink:#f3e8d4;--mut:#bfa98f;--gold:#cfa95e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:20px}
+.w{max-width:760px;margin:auto}h1{font:600 30px Georgia,serif;margin:0 0 4px}h2{font:600 22px Georgia,serif;margin:0 0 10px}
+.c{background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);padding:18px;margin:16px 0}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}input,textarea,select{width:100%;padding:11px;border:1px solid var(--gold);background:var(--bg);color:var(--ink);font:inherit}
+button{background:#2a1a12;color:#f8f1e4;border:0;padding:12px 20px;font:600 13px system-ui;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin:12px 8px 0 0}button.s{background:none;color:var(--ink);border:1px solid var(--gold);padding:7px 12px;margin:6px 6px 0 0;font-size:11px}button.d{color:var(--terra);border-color:var(--terra)}
+.row{display:flex;gap:12px;align-items:center;border-bottom:1px dashed #8884;padding:10px 0;flex-wrap:wrap}.row img{width:64px;height:64px;object-fit:cover}.row div{flex:1;min-width:180px}.row small{color:var(--mut);display:block}
+#st{position:sticky;top:0;background:var(--card);border:1px solid var(--gold);padding:10px;margin:10px 0;display:none}.hint{font-size:13px;color:var(--mut)}
+</style></head><body><div class="w">
+<h1>Product Manager</h1><p class="hint">Sam Beader Collection &middot; add, edit or delete products on your live website. Keep this page private.</p>
+<div id="st" role="status"></div>
+<div class="c" id="login"><h2>1. Connect</h2>
+<label>Repository</label><input id="repo" value="sambeadercollection/sambeadercollection.github.io">
+<label>Branch</label><input id="br" value="main">
+<label>GitHub access token (see the steps in README.txt)</label><input id="tk" type="password" placeholder="github_pat_..." autocomplete="off">
+<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="rem" style="width:auto" checked> Remember on this device only</label>
+<button id="go">Connect</button></div>
+<div class="c" id="addc" style="display:none"><h2>2. Add a product</h2>
+<form id="add"><label>Product name</label><input id="nm" required placeholder="e.g. Maasai Beaded Cuff">
+<label>Short description</label><textarea id="ds" rows="3" required placeholder="Short description. You can add: Available in all sizes, colours and prints."></textarea>
+<label>Price</label><input id="pr" required placeholder="Ksh 1,500    or two prices:  Standard=Ksh 899; With name embedded=Ksh 999">
+<label>Photos (1 to 3, the first is the main one)</label><input id="ph" type="file" accept="image/*" multiple required>
+<label>Where on the page?</label><select id="pos"><option value="top">At the top</option><option value="end">At the end</option></select>
+<button>Publish product</button></form></div>
+<div class="c" id="listc" style="display:none"><h2>3. Your products (<span id="cnt"></span>)</h2><div id="list"></div></div>
+<p class="hint">Changes show on the website after about 1 to 2 minutes. Refresh the page to see them.</p></div>
+<script>
+const $=i=>document.getElementById(i),enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+let data=null,sha=null;const cfg=JSON.parse(localStorage.getItem('sbcfg')||'{}');if(cfg.tk){$('tk').value=cfg.tk;$('repo').value=cfg.repo||$('repo').value;$('br').value=cfg.br||'main'}
+const say=(m,bad)=>{const s=$('st');s.style.display='block';s.style.borderColor=bad?'#b5532f':'';s.textContent=m};
+async function gh(path,method='GET',body){const u='https://api.github.com/repos/'+$('repo').value.trim()+'/contents/'+path+(method==='GET'?'?ref='+encodeURIComponent($('br').value.trim()):'');
+const r=await fetch(u,{method,headers:{Authorization:'Bearer '+$('tk').value.trim(),Accept:'application/vnd.github+json'},body:body?JSON.stringify(Object.assign({branch:$('br').value.trim()},body)):undefined});
+if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(r.status+' '+(e.message||'request failed'))}return r.json()}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'item';
+const money=v=>{v=v.trim();const n=v.replace(/[^\d]/g,'');return /^ksh/i.test(v)?v:'Ksh '+Number(n).toLocaleString('en-KE')};
+const parsePrice=t=>t.includes('=')?t.split(';').filter(x=>x.trim()).map(x=>{const a=x.split('=');return[a[0].trim(),money(a.slice(1).join('='))]}):money(t);
+const priceText=p=>Array.isArray(p)?p.map(o=>o[0]+'='+o[1]).join('; '):p;
+async function save(m){const r=await gh('products.json','PUT',{message:m,content:enc(JSON.stringify(data,null,1)),sha});sha=r.content.sha}
+async function load(){const f=await gh('products.json');sha=f.sha;data=JSON.parse(dec(f.content));draw()}
+function draw(){$('addc').style.display=$('listc').style.display='block';$('cnt').textContent=data.products.length;
+$('list').innerHTML=data.products.map((p,i)=>'<div class="row"><img src="'+p.images[0]+'" alt=""><div><b>'+p.name.replace(/</g,'&lt;')+'</b><small>'+priceText(p.price).replace(/</g,'&lt;')+'</small></div><span><button class="s" data-a="edit" data-i="'+i+'">Edit</button><button class="s" data-a="top" data-i="'+i+'">To top</button><button class="s d" data-a="del" data-i="'+i+'">Delete</button></span></div>').join('')}
+$('go').onclick=async()=>{say('Connecting\u2026');try{await load();if($('rem').checked)localStorage.setItem('sbcfg',JSON.stringify({tk:$('tk').value.trim(),repo:$('repo').value.trim(),br:$('br').value.trim()}));else localStorage.removeItem('sbcfg');say('Connected. You can now add or edit products.')}catch(e){say('Could not connect: '+e.message+'. Check the token, repository and branch.',1)}};
+const shrink=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};i.onerror=no;i.src=URL.createObjectURL(f)});
+$('add').onsubmit=async e=>{e.preventDefault();say('Publishing\u2026 please wait');try{const fs=[...$('ph').files].slice(0,3),id=slug($('nm').value)+'-'+Date.now().toString(36).slice(-4),imgs=[];
+for(let i=0;i<fs.length;i++){const p='images/'+id+(i?'-'+(i+1):'')+'.jpg';await gh(p,'PUT',{message:'Add photo '+p,content:await shrink(fs[i])});imgs.push(p)}
+const p={id,name:$('nm').value.trim(),desc:$('ds').value.trim(),price:parsePrice($('pr').value),images:imgs};$('pos').value==='top'?data.products.unshift(p):data.products.push(p);
+await save('Add product: '+p.name);draw();$('add').reset();say('Published "'+p.name+'". It will appear on the website in 1 to 2 minutes.')}catch(x){say('Could not publish: '+x.message,1)}};
+$('list').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,p=data.products[i];try{
+if(b.dataset.a==='del'){if(!confirm('Delete "'+p.name+'" from the website?'))return;say('Deleting\u2026');data.products.splice(i,1);await save('Delete product: '+p.name);for(const im of p.images){try{const f=await gh(im);await gh(im,'DELETE',{message:'Remove photo '+im,sha:f.sha})}catch(x){}}draw();say('Deleted.')}
+else if(b.dataset.a==='top'){data.products.unshift(data.products.splice(i,1)[0]);await save('Move to top: '+p.name);draw();say('Moved to the top.')}
+else{const n=prompt('Product name',p.name);if(n===null)return;const d=prompt('Description',p.desc);if(d===null)return;const pr=prompt('Price (one price, or Label=Ksh 300; Label2=Ksh 399)',priceText(p.price));if(pr===null)return;
+p.name=n.trim()||p.name;p.desc=d.trim()||p.desc;p.price=parsePrice(pr||priceText(p.price));await save('Edit product: '+p.name);draw();say('Saved.')}}catch(x){say('Failed: '+x.message,1)}};
+</script></body></html>

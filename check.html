@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Site Check | Sam Beader Collection</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;background:#f8f1e4;color:#2a1a12;margin:0;padding:20px}.w{max-width:760px;margin:auto}h1{font:600 28px Georgia,serif;margin:0 0 6px}
+.r{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #8886}.r b{width:22px;flex:none}.ok b{color:#1f7a4d}.bad b{color:#b5532f}.warn b{color:#b08d4a}.r small{display:block;color:#6b5646}
+h2{font:600 20px Georgia,serif;margin:22px 0 4px}#sum{padding:12px;border:1px solid #b08d4a;background:#fffaf0;margin:14px 0}</style></head><body><div class="w">
+<h1>Website check</h1><p>Checks that everything needed is on GitHub and working. Takes a few seconds.</p><div id="sum">Checking&hellip;</div><div id="out"></div></div>
+<script>
+const R='sambeadercollection/sambeadercollection.github.io',API='https://api.github.com/repos/'+R,out=document.getElementById('out');let bad=0,warn=0;
+const row=(s,t,d)=>{if(s==='bad')bad++;if(s==='warn')warn++;out.insertAdjacentHTML('beforeend','<div class="r '+s+'"><b>'+({ok:'\u2713',bad:'\u2717',warn:'!'})[s]+'</b><div>'+t+(d?'<small>'+d+'</small>':'')+'</div></div>')};
+const head=t=>out.insertAdjacentHTML('beforeend','<h2>'+t+'</h2>');
+const api=async p=>{const r=await fetch(API+p,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status);return r.json()};
+(async()=>{
+const need=['index.html','products.json','admin.html','logo.png','profile-picture.jpg','favicon.ico','favicon-192.png','apple-touch-icon.png','robots.txt','sitemap.xml','products.csv','tiktok-products.csv','feed.xml','feed-state.json','generate_feed.py'];
+let root=[],imgs=[];
+try{root=(await api('/contents/')).map(x=>x.name)}catch(e){row('bad','Could not read your repository list ('+e.message+')','GitHub may be limiting requests. Wait a few minutes and reload.')}
+head('1. Files in the main folder');
+need.forEach(n=>root.includes(n)?row('ok',n):row('bad',n+' is missing','Upload it to the main folder of the repository.'));
+root.includes('images')?row('ok','images folder'):row('bad','images folder is missing','Product photos must be inside a folder called images.');
+root.includes('.github')?row('ok','.github folder'):row('bad','.github folder is missing','Needed for the automatic feed update. See README.txt for the fallback steps.');
+try{await api('/contents/.github/workflows/update-feed.yml');row('ok','.github/workflows/update-feed.yml')}catch(e){row('bad','.github/workflows/update-feed.yml is missing','Add file > Create new file > name it .github/workflows/update-feed.yml and paste the file contents.')}
+const stray=root.filter(n=>/^SB-.*\.jpg$/i.test(n));
+if(stray.length)row('warn',stray.length+' product photos are in the main folder instead of the images folder','Example: '+stray[0]+'. They belong inside images/.');
+head('2. Product photos');
+let prods=[];try{prods=(await (await fetch('products.json?'+Date.now())).json()).products;row('ok','products.json loads ('+prods.length+' products)')}catch(e){row('bad','products.json could not be read','The website cannot show products without it.')}
+try{imgs=(await api('/contents/images')).map(x=>x.name)}catch(e){row('bad','Could not read the images folder')}
+let miss=[],wrong=[];prods.forEach(p=>p.images.forEach(i=>{const n=i.split('/').pop();if(!imgs.includes(n)){(root.includes(n)?wrong:miss).push(n)}}));
+if(prods.length){!miss.length&&!wrong.length?row('ok','All product photos are in place'):0;
+if(wrong.length)row('bad',wrong.length+' photos are in the wrong place (main folder, not images)','Move them into images/ or upload them again inside the images folder. Example: '+wrong[0]);
+if(miss.length)row('bad',miss.length+' photos are missing','Example: '+miss[0])}
+head('3. The website file');
+try{const t=await (await fetch('index.html?'+Date.now())).text();
+t.includes("fetch('products.json'")?row('ok','index.html is the new version (loads products.json)'):row('bad','index.html is the OLD version','Upload the index.html from the newest zip so products load from products.json.');
+t.includes('list-manage.com/subscribe/post?u=af04125460f8f29ff95d20e37')?row('ok','Mailchimp form is connected'):row('bad','Mailchimp form address is missing');
+t.includes('sambeadercollection@gmail.com')&&!t.includes('samuelkitheka07@gmail.com')?row('ok','Email address is sambeadercollection@gmail.com'):row('warn','An older email address may still be on the page');
+t.includes('Book a Class')?row('ok','Book a Class button is present'):row('warn','Book a Class button not found');
+t.includes('class="lg"')?row('ok','SB logo is in the header'):row('warn','SB logo not found in the header')}catch(e){row('bad','index.html could not be read')}
+head('4. Automatic feed update');
+try{const j=await api('/actions/runs?per_page=1');j.workflow_runs&&j.workflow_runs.length?row(j.workflow_runs[0].conclusion==='success'?'ok':'warn','Last automatic run: '+(j.workflow_runs[0].conclusion||j.workflow_runs[0].status)+' ('+j.workflow_runs[0].created_at.slice(0,10)+')',j.workflow_runs[0].conclusion==='success'?'':'Open the Actions tab on GitHub to see the error.'):row('warn','The automatic update has not run yet','It runs the first time products.json changes. You can also start it: Actions tab > Update product feed > Run workflow.')}catch(e){row('warn','Could not read automatic update status')}
+document.getElementById('sum').textContent=bad?bad+' problem(s) found. Fix the items marked \u2717 below, then reload this page.':(warn?'Everything essential is in place. '+warn+' small note(s) below.':'All checks passed. Your website is set up as intended.');
+})();
+</script></body></html>
